@@ -107,15 +107,15 @@ export default function PortfolioSection() {
         {/* Gallery Grid - Mobile (single column) */}
         <div className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
           {[
-            { seq: 'portfolio-001', label: '01', title: 'Corecție Vopsea', query: 'Dramatic before and after car paint correction, swirl marks removal comparison, glossy mirror-like black car finish, professional detailing results, clear reflection improvement, dark atmospheric background', orientation: 'landscape' },
-            { seq: 'portfolio-002', label: '02', title: 'Recondiționare Faruri', query: 'Car headlight restoration before after comparison, foggy to crystal clear headlights, professional reconditioning results, improved visibility, dark background, dramatic lighting showing clarity improvement', orientation: 'landscape' },
-            { seq: 'portfolio-003', label: '03', title: 'Curățare Tapițerie', query: 'Car interior upholstery cleaning before after, dirty to pristine leather seats comparison, stain removal results, professional interior detailing transformation, dramatic lighting showing cleanliness improvement', orientation: 'landscape' },
-            { seq: 'portfolio-004', label: '04', title: 'Detailing Complet', query: 'Complete car detailing before after transformation, dull to showroom shine comparison, full vehicle restoration results, professional complete detailing service, dark dramatic background, mirror-like glossy finish', orientation: 'landscape' },
+            { seq: 'portfolio-001', label: '01', title: 'Corecție Vopsea' },
+            { seq: 'portfolio-002', label: '02', title: 'Recondiționare Faruri' },
+            { seq: 'portfolio-003', label: '03', title: 'Curățare Tapițerie' },
+            { seq: 'portfolio-004', label: '04', title: 'Detailing Complet' },
           ].map((item, i) => (
             <div key={i} className="reveal overflow-hidden group cursor-pointer" style={{ height: '220px' }}>
               <div className="relative w-full h-full">
                 <img
-                  src={`/images/--item-seq-.webp
+                  src={`/images/${item.seq}.webp`}
                   alt={item.title}
                   className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                 />
@@ -135,13 +135,13 @@ export default function PortfolioSection() {
         {/* Bottom row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-12 sm:mb-20">
           {[
-            { seq: 'portfolio-005', label: '05', title: 'Polish Profesional', query: 'Wide panoramic before after car paint correction, oxidized to glossy finish comparison, professional polish results, ultra-wide composition, dramatic side-by-side transformation, dark atmospheric background, premium automotive detailing' },
-            { seq: 'portfolio-006', label: '06', title: 'Protecție Vopsea', query: 'Wide panoramic car protection coating application before after, unprotected to protected paint comparison, water beading effect, ultra-wide composition, professional paint protection results, dark background, premium coating service' },
+            { seq: 'portfolio-005', label: '05', title: 'Polish Profesional' },
+            { seq: 'portfolio-006', label: '06', title: 'Protecție Vopsea' },
           ].map((item, i) => (
             <div key={i} className={`reveal ${i === 1 ? 'delay-200' : ''} overflow-hidden group cursor-pointer`} style={{ height: 'clamp(180px, 25vw, 280px)' }}>
               <div className="relative w-full h-full">
                 <img
-                  src={`/images/--item-seq-.webp
+                  src={`/images/${item.seq}.webp`}
                   alt={item.title}
                   className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                 />
