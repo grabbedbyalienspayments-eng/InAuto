@@ -1,0 +1,101 @@
+
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InAuto – Detailing Auto Profesional București | Servicii Mobile</title>
+    <meta name="description" content="Detailing auto profesional în București și Ilfov. Polish, protecție vopsea, curățare tapițerie. Servicii mobile la domiciliu. Programări rapide: 0723 462 886" />
+    <meta name="keywords" content="detailing auto București, polish auto, curățare tapițerie, protecție vopsea, detailing mobil București, Sector 3" />
+    <meta name="geo.position" content="44.4268;26.1025" />
+    <meta name="geo.region" content="RO-B" />
+    <meta name="geo.placename" content="București, Sector 3" />
+    <link rel="canonical" href="https://inauto.ro/" />
+    <meta property="og:title" content="InAuto – Detailing Auto Profesional București" />
+    <meta property="og:description" content="Detailing auto profesional în București. Rezultate vizibile, protecție reală, fără promisiuni exagerate." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://inauto.ro/" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Montserrat:wght@300;400;500;600;700;800;900&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .reveal-left {
+        opacity: 0;
+        transform: translateX(-50px);
+        transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal-left.visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .reveal-right {
+        opacity: 0;
+        transform: translateX(50px);
+        transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal-right.visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .reveal-scale {
+        opacity: 0;
+        transform: scale(0.94);
+        transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal-scale.visible {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .delay-100 { transition-delay: 0.1s; }
+      .delay-200 { transition-delay: 0.2s; }
+      .delay-300 { transition-delay: 0.3s; }
+      .delay-400 { transition-delay: 0.4s; }
+      .delay-500 { transition-delay: 0.5s; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+      
+      function initReveal() {
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+          observer.observe(el);
+        });
+      }
+      
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initReveal);
+      } else {
+        setTimeout(initReveal, 300);
+      }
+      
+      const mutationObserver = new MutationObserver(() => {
+        document.querySelectorAll('.reveal:not([data-observed]), .reveal-left:not([data-observed]), .reveal-right:not([data-observed]), .reveal-scale:not([data-observed])').forEach(el => {
+          el.setAttribute('data-observed', 'true');
+          observer.observe(el);
+        });
+      });
+      mutationObserver.observe(document.body, { childList: true, subtree: true });
+    </script>
+  </body>
+</html>
